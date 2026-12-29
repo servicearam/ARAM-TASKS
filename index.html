@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17365f">
+<meta name="description" content="ARAM TASK Service Management">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>ARAM TASK</title>
+<style>
+:root{color-scheme:light;font-family:Arial, sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f4f7fb}.shell{height:100%;display:flex;flex-direction:column}.bar{height:52px;flex:0 0 52px;background:#17365f;color:white;display:flex;align-items:center;padding:0 12px;gap:10px;box-shadow:0 2px 8px #10264230;z-index:2}.logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#31a6d6,#7258d7);display:grid;place-items:center;font-weight:800}.name{font-size:16px;font-weight:800;letter-spacing:.3px}.status{font-size:11px;margin-left:auto;opacity:.9}.actions{display:flex;gap:6px}.actions a,.actions button{border:1px solid #ffffff55;border-radius:6px;background:#ffffff14;color:white;padding:7px 9px;text-decoration:none;font-size:11px;font-weight:700;cursor:pointer}.framewrap{position:relative;flex:1;min-height:0}.framewrap iframe{border:0;width:100%;height:100%;background:white}.notice{display:none;position:absolute;inset:0;background:#f4f7fb;z-index:1;align-items:center;justify-content:center;text-align:center;padding:24px;color:#24384d}.notice.show{display:flex}.noticebox{max-width:360px;background:white;border:1px solid #dce5ef;border-radius:14px;padding:24px;box-shadow:0 8px 28px #17365f18}.noticebox h2{margin:0 0 8px;font-size:19px}.noticebox p{font-size:14px;line-height:1.5;color:#607086}.primary{display:inline-block;background:#17365f;color:#fff!important;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:700;margin-top:8px}
+@media(max-width:560px){.bar{height:46px;flex-basis:46px;padding:0 8px}.name{font-size:14px}.status{font-size:10px}.actions a,.actions button{padding:6px 7px;font-size:10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="bar"><div class="logo">A</div><div class="name">ARAM TASK</div><div class="status" id="net">Checking connection…</div><div class="actions"><button id="reload" type="button">Refresh</button><a href="https://script.google.com/macros/s/AKfycbxU4N-dacYna9PkacUIqggYGBzzeGWfPL-rUIodWqVnluJzKo1Q0Ez09mibd4uuxpM/exec" target="_blank" rel="noopener">Open App</a></div></header>
+<main class="framewrap"><iframe id="app" title="ARAM TASK Application" allow="camera; microphone; geolocation; clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="notice" id="offline"><div class="noticebox"><h2>Internet connection required</h2><p>ARAM TASK Online App பயன்படுத்த Internet connection தேவை. இணையத்தை இணைத்துவிட்டு Refresh அழுத்தவும்.</p><button class="primary" id="tryagain">Try Again</button></div></div></main>
+</div>
+<script>
+const APP_URL='https://script.google.com/macros/s/AKfycbxU4N-dacYna9PkacUIqggYGBzzeGWfPL-rUIodWqVnluJzKo1Q0Ez09mibd4uuxpM/exec';
+const frame=document.getElementById('app'),offline=document.getElementById('offline'),net=document.getElementById('net');
+function loadApp(){if(!navigator.onLine){offline.classList.add('show');net.textContent='Offline';return;}offline.classList.remove('show');net.textContent='Online';frame.src=APP_URL;}
+function updateNet(){net.textContent=navigator.onLine?'Online':'Offline';if(!navigator.onLine)offline.classList.add('show');}
+document.getElementById('reload').addEventListener('click',loadApp);document.getElementById('tryagain').addEventListener('click',loadApp);window.addEventListener('online',loadApp);window.addEventListener('offline',updateNet);loadApp();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>

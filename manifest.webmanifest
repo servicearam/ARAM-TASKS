@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "ARAM TASK Service Management",
+  "short_name": "ARAM TASK",
+  "description": "Online Service Management App",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f7fb",
+  "theme_color": "#17365f",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
